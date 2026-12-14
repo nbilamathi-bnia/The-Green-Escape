@@ -38,7 +38,7 @@ body {
             rgba(245, 242, 233, 0.1),
             rgba(245, 242, 233, 0.1)
         ),
-        url("./loginbackground.jpg");
+        url("../images/loginbackground.jpg");
 
     background-size: cover;
     background-position: center;

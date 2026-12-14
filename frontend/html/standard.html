@@ -3,28 +3,23 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
 
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Luxury Cottage | The Green Escape</title>
+    <title>Standard Cottage | The Green Escape</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/booking.css">
 
-    <link rel="stylesheet" href="booking.css">
-
-    <script src="script.js" defer></script>
-
+    <script src="../javascript/script.js" defer></script>
+    
 </head>
 
-<body class="booking-page luxury-page">
+<body class="booking-page standard-page">
 
-
-    <!-- =====================================
-         NAVIGATION BAR
-    ====================================== -->
+    <!-- Navigation Bar -->
 
     <header class="farmhouse-header">
 
@@ -45,55 +40,46 @@
 
     <main class="booking-container">
 
-
-        <!-- =====================================
-             COTTAGE HEADING
-        ====================================== -->
+        <!-- Cottage Heading -->
 
         <section class="property-heading">
 
             <p class="section-tag">
-                EXPERIENCE THE EXTRAORDINARY
+                COMFORT IN SIMPLICITY
             </p>
 
-            <h1>Luxury Cottage</h1>
+            <h1>Standard Cottage</h1>
 
         </section>
 
 
-        <!-- =====================================
-             COTTAGE OVERVIEW
-        ====================================== -->
+        <!-- Cottage Overview -->
 
         <section class="property-overview">
 
-
-            <!-- Cottage Image -->
+            <!-- Left Side: Cottage Image -->
 
             <figure class="property-image">
 
-                <img src="luxury.jpg"
-                     alt="Luxury countryside cottage with private swimming pool">
+                <img src="../images/standard.jpg"
+                     alt="Standard countryside cottage">
 
             </figure>
 
 
-            <!-- Cottage Details -->
+            <!-- Right Side: Cottage Details -->
 
             <div class="property-details">
 
                 <div class="property-intro">
 
-                    <h2>An Exclusive Countryside Escape</h2>
+                    <h2>Your Countryside Retreat</h2>
 
                     <p class="property-description">
-
-                        Experience refined luxury surrounded by
-                        nature. Indulge in spacious interiors,
-                        exclusive amenities and complete privacy.
-                        Designed for unforgettable moments with
-                        your family and friends.
-
+                        Escape the everyday and experience
+                        a peaceful countryside retreat.
+                        Perfect for small families and friends
+                        seeking comfort, privacy and nature.
                     </p>
 
                 </div>
@@ -107,17 +93,13 @@
 
                     <ul class="facility-list">
 
-                        <li>5 Bedrooms</li>
+                        <li>2 Bedrooms</li>
 
-                        <li>12 Guests</li>
+                        <li>4 Guests</li>
 
-                        <li>2,500 sq.ft</li>
+                        <li>800 sq.ft</li>
 
                         <li>Private Garden</li>
-
-                        <li>Private Swimming Pool</li>
-
-                        <li>Complimentary Breakfast</li>
 
                         <li>Free Wi-Fi</li>
 
@@ -132,9 +114,8 @@
         </section>
 
 
-        <!-- =====================================
-             RESERVATION PANEL
-        ====================================== -->
+
+        <!-- Full Width Booking Panel -->
 
         <section class="reservation-panel">
 
@@ -143,29 +124,26 @@
                 <h2>Reserve Your Stay</h2>
 
                 <p class="reservation-subtitle">
-                    Your extraordinary escape awaits.
+                    Your peaceful getaway starts here.
                 </p>
 
             </div>
 
 
             <form id="booking-form"
-                  data-property="luxury"
-                  data-price="12000"
-                  data-max-guests="12"
-                  data-breakfast-included="true">
+                  data-property="standard"
+                  data-price="3500"
+                  data-max-guests="4"
+                  data-breakfast-included="false">
 
 
-                <!-- =================================
-                     STAY DETAILS
-                ================================== -->
+                <!-- Stay Details -->
 
                 <fieldset class="booking-fieldset">
 
                     <legend>Stay Details</legend>
 
                     <div class="booking-input-grid">
-
 
                         <!-- Check-in -->
 
@@ -216,28 +194,9 @@
                                 </option>
 
                                 <option value="1">1 Guest</option>
-
                                 <option value="2">2 Guests</option>
-
                                 <option value="3">3 Guests</option>
-
                                 <option value="4">4 Guests</option>
-
-                                <option value="5">5 Guests</option>
-
-                                <option value="6">6 Guests</option>
-
-                                <option value="7">7 Guests</option>
-
-                                <option value="8">8 Guests</option>
-
-                                <option value="9">9 Guests</option>
-
-                                <option value="10">10 Guests</option>
-
-                                <option value="11">11 Guests</option>
-
-                                <option value="12">12 Guests</option>
 
                             </select>
 
@@ -248,16 +207,14 @@
                 </fieldset>
 
 
-                <!-- =================================
-                     GUEST INFORMATION
-                ================================== -->
+
+                <!-- Guest Information -->
 
                 <fieldset class="booking-fieldset">
 
                     <legend>Guest Information</legend>
 
                     <div class="booking-input-grid">
-
 
                         <!-- Full Name -->
 
@@ -321,36 +278,33 @@
                 </fieldset>
 
 
-                <!-- =================================
-                     EXPERIENCES AND BOOKING SUMMARY
-                ================================== -->
+
+                <!-- Experiences and Booking Summary -->
 
                 <div class="booking-bottom-grid">
 
 
-                    <!-- Additional Experiences -->
+                    <!-- Left Side: Additional Experiences -->
 
                     <fieldset class="booking-fieldset experiences-panel">
 
                         <legend>Additional Experiences</legend>
 
 
-                        <!-- Complimentary Breakfast -->
+                        <!-- Breakfast -->
 
-                        <label class="experience-option included">
+                        <label class="experience-option">
 
                             <input type="checkbox"
                                    id="breakfast"
-                                   name="breakfast"
-                                   checked
-                                   disabled>
+                                   name="breakfast">
 
                             <span class="experience-name">
                                 Breakfast
                             </span>
 
                             <span class="experience-price">
-                                Complimentary
+                                ₹200/person/day
                             </span>
 
                         </label>
@@ -396,7 +350,8 @@
                     </fieldset>
 
 
-                    <!-- Booking Summary -->
+
+                    <!-- Right Side: Booking Summary -->
 
                     <section class="booking-summary"
                              aria-labelledby="summary-heading">
@@ -406,20 +361,16 @@
                         </h3>
 
 
-                        <!-- Nightly Price -->
-
                         <div class="summary-row">
 
                             <span>Price per night</span>
 
                             <span id="nightly-price">
-                                ₹12,000
+                                ₹3,500
                             </span>
 
                         </div>
 
-
-                        <!-- Number of Nights -->
 
                         <div class="summary-row">
 
@@ -432,8 +383,6 @@
                         </div>
 
 
-                        <!-- Accommodation Price -->
-
                         <div class="summary-row">
 
                             <span>Accommodation</span>
@@ -444,8 +393,6 @@
 
                         </div>
 
-
-                        <!-- Additional Experiences Price -->
 
                         <div class="summary-row">
 
@@ -460,8 +407,6 @@
 
                         <hr>
 
-
-                        <!-- Total Amount -->
 
                         <div class="summary-total">
 
@@ -479,9 +424,8 @@
                 </div>
 
 
-                <!-- =================================
-                     TERMS AND CONDITIONS
-                ================================== -->
+
+                <!-- Terms and Conditions -->
 
                 <label class="booking-terms">
 
@@ -498,7 +442,7 @@
                 </label>
 
 
-                <!-- Validation Error -->
+                <!-- Validation Message -->
 
                 <p id="booking-error"
                    class="booking-error"
@@ -507,7 +451,7 @@
                 </p>
 
 
-                <!-- Confirm Booking Button -->
+                <!-- Confirm Booking -->
 
                 <button type="submit"
                         class="primary-btn"
@@ -525,9 +469,8 @@
     </main>
 
 
-    <!-- =====================================
-         FOOTER
-    ====================================== -->
+
+    <!-- Footer -->
 
     <footer class="farmhouse-footer">
 
