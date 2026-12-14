@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Green Escape | Reservation</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body class="booking-page">
+
+    <header>
+
+        <h1>The Green Escape</h1>
+        <p>Your escape begins here.</p>
+
+        <nav>
+            <a href="farmhouse.html">Back to Explore</a>
+            <a href="login.html">Logout</a>
+        </nav>
+
+    </header>
+
+    <main class="booking-container">
+
+        <h2>Complete Your Reservation</h2>
+
+        <!-- Selected Property -->
+
+        <section class="selected-property">
+
+            <img id="property-image"
+                 alt="Selected farmhouse"
+                 width="400" height="250">
+
+            <div>
+
+                <h3 id="property-name"></h3>
+
+                <p id="property-description"></p>
+
+                <p id="property-features"></p>
+
+                <p>
+                    <strong id="property-price"></strong>
+                    / night
+                </p>
+
+                <a href="farmhouse.html#farmhouses">
+                    Change Property
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Booking Form -->
+
+        <form id="booking-form">
+
+            <!-- Stay Details -->
+
+            <fieldset>
+
+                <legend>Your Stay</legend>
+
+                <p>
+                    <label for="checkin">Check-in</label><br>
+
+                    <input type="date"
+                           id="checkin"
+                           required>
+                </p>
+
+                <p>
+                    <label for="checkout">Check-out</label><br>
+
+                    <input type="date"
+                           id="checkout"
+                           required>
+                </p>
+
+                <p>
+                    <label for="guests">Number of Guests</label><br>
+
+                    <select id="guests" required></select>
+                </p>
+
+                <p id="guest-limit"></p>
+
+            </fieldset>
+
+            <!-- Contact Information -->
+
+            <fieldset>
+
+                <legend>Contact Information</legend>
+
+                <p>
+                    <label for="fullname">Full Name</label><br>
+
+                    <input type="text"
+                           id="fullname"
+                           placeholder="Enter your name"
+                           autocomplete="name"
+                           required>
+                </p>
+
+                <p>
+                    <label for="email">Email Address</label><br>
+
+                    <input type="email"
+                           id="email"
+                           placeholder="Enter your email"
+                           autocomplete="email"
+                           required>
+                </p>
+
+                <p>
+                    <label for="phone">Mobile Number</label><br>
+
+                    <input type="tel"
+                           id="phone"
+                           placeholder="10-digit mobile number"
+                           pattern="[0-9]{10}"
+                           maxlength="10"
+                           autocomplete="tel"
+                           required>
+                </p>
+
+            </fieldset>
+
+            <!-- Optional Facilities -->
+
+            <fieldset>
+
+                <legend>Enhance Your Stay</legend>
+
+                <p>Optional additional facilities</p>
+
+                <p>
+                    <input type="checkbox" id="breakfast">
+
+                    <label for="breakfast" id="breakfast-label">
+                        Breakfast - ₹200/person/day
+                    </label>
+                </p>
+
+                <p>
+                    <input type="checkbox" id="barbecue">
+
+                    <label for="barbecue">
+                        Barbecue - ₹800
+                    </label>
+                </p>
+
+                <p>
+                    <input type="checkbox" id="bonfire">
+
+                    <label for="bonfire">
+                        Bonfire - ₹500
+                    </label>
+                </p>
+
+                <details>
+
+                    <summary>Special requests</summary>
+
+                    <label for="requests">
+                        Additional requirements
+                    </label><br>
+
+                    <textarea id="requests"
+                              rows="3"
+                              cols="35"
+                              placeholder="Any special requirements?"></textarea>
+
+                </details>
+
+            </fieldset>
+
+            <!-- Price Summary -->
+
+            <section class="price-summary">
+
+                <h3>Price Summary</h3>
+
+                <p>
+                    Duration:
+                    <span id="nights">0</span> night(s)
+                </p>
+
+                <p>
+                    Accommodation:
+                    <span id="room-total">₹0</span>
+                </p>
+
+                <p>
+                    Additional Facilities:
+                    <span id="extra-total">₹0</span>
+                </p>
+
+                <hr>
+
+                <h3>
+                    Total:
+                    <span id="grand-total">₹0</span>
+                </h3>
+
+            </section>
+
+            <!-- Terms -->
+
+            <details>
+
+                <summary>Booking Terms and Conditions</summary>
+
+                <ul>
+                    <li>Check-in: 12:00 PM</li>
+                    <li>Check-out: 10:00 AM</li>
+                    <li>Guest limits must be followed.</li>
+                    <li>Bookings are subject to availability.</li>
+                </ul>
+
+            </details>
+
+            <p>
+                <input type="checkbox" id="terms" required>
+
+                <label for="terms">
+                    I agree to the terms and conditions.
+                </label>
+            </p>
+
+            <button type="submit">
+                Confirm Reservation
+            </button>
+
+        </form>
+
+        <!-- Booking Confirmation -->
+
+        <section id="confirmation" hidden>
+
+            <h2>Reservation Summary</h2>
+
+            <p id="confirmation-message"></p>
+
+            <p id="confirmation-property"></p>
+
+            <p id="confirmation-dates"></p>
+
+            <p id="confirmation-guests"></p>
+
+            <h3 id="confirmation-total"></h3>
+
+            <p>
+                This is a demonstration.
+                No actual reservation or payment has been processed.
+            </p>
+
+            <a href="farmhouse.html">
+                Return to Home
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>&copy; 2026 The Green Escape.</p>
+
+    </footer>
+
+</body>
+
+</html>

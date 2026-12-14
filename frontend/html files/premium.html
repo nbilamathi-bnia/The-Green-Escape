@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Premium Cottage | The Green Escape</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="booking.css">
+    
+    <script src="script.js" defer></script>
+
+</head>
+
+<body class="booking-page premium-page">
+
+
+    <!-- =====================================
+         NAVIGATION BAR
+    ====================================== -->
+
+    <header class="farmhouse-header">
+
+        <a href="allhouse.html" class="farmhouse-brand">
+            The Green Escape
+        </a>
+
+        <nav class="farmhouse-nav">
+
+            <a href="allhouse.html" class="back-btn">
+                &#8592; Back to Cottages
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main class="booking-container">
+
+
+        <!-- =====================================
+             COTTAGE HEADING
+        ====================================== -->
+
+        <section class="property-heading">
+
+            <p class="section-tag">
+                ELEVATE YOUR ESCAPE
+            </p>
+
+            <h1>Premium Cottage</h1>
+
+        </section>
+
+
+        <!-- =====================================
+             COTTAGE OVERVIEW
+        ====================================== -->
+
+        <section class="property-overview">
+
+
+            <!-- Cottage Image -->
+
+            <figure class="property-image">
+
+                <img src="premium.jpg"
+                     alt="Premium countryside cottage">
+
+            </figure>
+
+
+            <!-- Cottage Details -->
+
+            <div class="property-details">
+
+                <div class="property-intro">
+
+                    <h2>A Refined Countryside Retreat</h2>
+
+                    <p class="property-description">
+
+                        Discover the perfect balance of modern
+                        comfort and natural beauty. Enjoy spacious
+                        interiors, peaceful surroundings and
+                        exceptional facilities with your loved ones.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Cottage Facilities -->
+
+                <section class="property-facilities">
+
+                    <h3>Cottage Facilities</h3>
+
+                    <ul class="facility-list">
+
+                        <li>3 Bedrooms</li>
+
+                        <li>8 Guests</li>
+
+                        <li>1,500 sq.ft</li>
+
+                        <li>Private Garden</li>
+
+                        <li>Shared Swimming Pool</li>
+
+                        <li>Free Wi-Fi</li>
+
+                        <li>Free Parking</li>
+
+                    </ul>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             RESERVATION PANEL
+        ====================================== -->
+
+        <section class="reservation-panel">
+
+            <div class="reservation-heading">
+
+                <h2>Reserve Your Stay</h2>
+
+                <p class="reservation-subtitle">
+                    An elevated escape awaits you.
+                </p>
+
+            </div>
+
+
+            <form id="booking-form"
+                  data-property="premium"
+                  data-price="6500"
+                  data-max-guests="8"
+                  data-breakfast-included="false">
+
+
+                <!-- =================================
+                     STAY DETAILS
+                ================================== -->
+
+                <fieldset class="booking-fieldset">
+
+                    <legend>Stay Details</legend>
+
+                    <div class="booking-input-grid">
+
+
+                        <!-- Check-in -->
+
+                        <div class="form-group">
+
+                            <label for="check-in">
+                                Check-in
+                            </label>
+
+                            <input type="date"
+                                   id="check-in"
+                                   name="check-in"
+                                   required>
+
+                        </div>
+
+
+                        <!-- Check-out -->
+
+                        <div class="form-group">
+
+                            <label for="check-out">
+                                Check-out
+                            </label>
+
+                            <input type="date"
+                                   id="check-out"
+                                   name="check-out"
+                                   required>
+
+                        </div>
+
+
+                        <!-- Number of Guests -->
+
+                        <div class="form-group">
+
+                            <label for="guests">
+                                Number of Guests
+                            </label>
+
+                            <select id="guests"
+                                    name="guests"
+                                    required>
+
+                                <option value="" disabled selected>
+                                    Select number of guests
+                                </option>
+
+                                <option value="1">1 Guest</option>
+
+                                <option value="2">2 Guests</option>
+
+                                <option value="3">3 Guests</option>
+
+                                <option value="4">4 Guests</option>
+
+                                <option value="5">5 Guests</option>
+
+                                <option value="6">6 Guests</option>
+
+                                <option value="7">7 Guests</option>
+
+                                <option value="8">8 Guests</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </fieldset>
+
+
+                <!-- =================================
+                     GUEST INFORMATION
+                ================================== -->
+
+                <fieldset class="booking-fieldset">
+
+                    <legend>Guest Information</legend>
+
+                    <div class="booking-input-grid">
+
+
+                        <!-- Full Name -->
+
+                        <div class="form-group">
+
+                            <label for="guest-name">
+                                Full Name
+                            </label>
+
+                            <input type="text"
+                                   id="guest-name"
+                                   name="guest-name"
+                                   placeholder="Enter your full name"
+                                   autocomplete="name"
+                                   required>
+
+                        </div>
+
+
+                        <!-- Email Address -->
+
+                        <div class="form-group">
+
+                            <label for="guest-email">
+                                Email Address
+                            </label>
+
+                            <input type="email"
+                                   id="guest-email"
+                                   name="guest-email"
+                                   placeholder="Enter your email"
+                                   autocomplete="email"
+                                   required>
+
+                        </div>
+
+
+                        <!-- Mobile Number -->
+
+                        <div class="form-group">
+
+                            <label for="guest-phone">
+                                Mobile Number
+                            </label>
+
+                            <input type="tel"
+                                   id="guest-phone"
+                                   name="guest-phone"
+                                   placeholder="Enter your mobile number"
+                                   autocomplete="tel"
+                                   inputmode="numeric"
+                                   pattern="[0-9]{10}"
+                                   maxlength="10"
+                                   title="Enter a 10-digit mobile number"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                </fieldset>
+
+
+                <!-- =================================
+                     EXPERIENCES AND BOOKING SUMMARY
+                ================================== -->
+
+                <div class="booking-bottom-grid">
+
+
+                    <!-- Additional Experiences -->
+
+                    <fieldset class="booking-fieldset experiences-panel">
+
+                        <legend>Additional Experiences</legend>
+
+
+                        <!-- Breakfast -->
+
+                        <label class="experience-option">
+
+                            <input type="checkbox"
+                                   id="breakfast"
+                                   name="breakfast">
+
+                            <span class="experience-name">
+                                Breakfast
+                            </span>
+
+                            <span class="experience-price">
+                                ₹200/person/day
+                            </span>
+
+                        </label>
+
+
+                        <!-- Barbecue -->
+
+                        <label class="experience-option">
+
+                            <input type="checkbox"
+                                   id="barbecue"
+                                   name="barbecue">
+
+                            <span class="experience-name">
+                                Barbecue
+                            </span>
+
+                            <span class="experience-price">
+                                ₹800
+                            </span>
+
+                        </label>
+
+
+                        <!-- Bonfire -->
+
+                        <label class="experience-option">
+
+                            <input type="checkbox"
+                                   id="bonfire"
+                                   name="bonfire">
+
+                            <span class="experience-name">
+                                Bonfire
+                            </span>
+
+                            <span class="experience-price">
+                                ₹500
+                            </span>
+
+                        </label>
+
+                    </fieldset>
+
+
+                    <!-- Booking Summary -->
+
+                    <section class="booking-summary"
+                             aria-labelledby="summary-heading">
+
+                        <h3 id="summary-heading">
+                            Booking Summary
+                        </h3>
+
+
+                        <!-- Nightly Price -->
+
+                        <div class="summary-row">
+
+                            <span>Price per night</span>
+
+                            <span id="nightly-price">
+                                ₹6,500
+                            </span>
+
+                        </div>
+
+
+                        <!-- Number of Nights -->
+
+                        <div class="summary-row">
+
+                            <span>Number of nights</span>
+
+                            <span id="total-nights">
+                                0
+                            </span>
+
+                        </div>
+
+
+                        <!-- Accommodation Price -->
+
+                        <div class="summary-row">
+
+                            <span>Accommodation</span>
+
+                            <span id="accommodation-price">
+                                ₹0
+                            </span>
+
+                        </div>
+
+
+                        <!-- Additional Experiences Price -->
+
+                        <div class="summary-row">
+
+                            <span>Additional experiences</span>
+
+                            <span id="additional-price">
+                                ₹0
+                            </span>
+
+                        </div>
+
+
+                        <hr>
+
+
+                        <!-- Total Amount -->
+
+                        <div class="summary-total">
+
+                            <strong>Total Amount</strong>
+
+                            <output id="total-price"
+                                    aria-live="polite">
+                                ₹0
+                            </output>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- =================================
+                     TERMS AND CONDITIONS
+                ================================== -->
+
+                <label class="booking-terms">
+
+                    <input type="checkbox"
+                           id="terms"
+                           name="terms"
+                           required>
+
+                    <span>
+                        I agree to the booking terms
+                        and conditions.
+                    </span>
+
+                </label>
+
+
+                <!-- Validation Error -->
+
+                <p id="booking-error"
+                   class="booking-error"
+                   role="alert"
+                   hidden>
+                </p>
+
+
+                <!-- Confirm Booking Button -->
+
+                <button type="submit"
+                        class="primary-btn"
+                        id="confirm-booking"
+                        disabled>
+
+                    Confirm Booking
+
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="farmhouse-footer">
+
+        <p>BREATHE. RELAX. RECONNECT.</p>
+
+        <small>
+            &copy; 2026 The Green Escape.
+            All rights reserved.
+        </small>
+
+    </footer>
+
+</body>
+
+</html>

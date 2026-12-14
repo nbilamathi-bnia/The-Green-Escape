@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Confirmation | The Green Escape</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="booking.css">
+
+    <script src="script.js" defer></script>
+
+</head>
+
+<body class="confirmation-page">
+
+
+    <!-- =====================================
+         NAVIGATION BAR
+    ====================================== -->
+
+    <header class="farmhouse-header">
+
+        <a href="allhouse.html" class="farmhouse-brand">
+            The Green Escape
+        </a>
+
+        <nav class="farmhouse-nav">
+
+            <a href="allhouse.html"
+               class="confirmation-home-link">
+
+                Return to Home
+
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main class="confirmation-container">
+
+
+        <!-- =====================================
+             SUCCESSFUL BOOKING
+        ====================================== -->
+
+        <section id="confirmation-content"
+                 class="confirmation-content"
+                 hidden>
+
+
+            <!-- Animated Success Icon -->
+
+            <div class="confirmation-icon"
+                 aria-hidden="true">
+
+                <svg class="success-checkmark"
+                     viewBox="0 0 80 80">
+
+                    <circle class="success-circle"
+                            cx="40"
+                            cy="40"
+                            r="35"
+                            fill="none">
+
+                    </circle>
+
+                    <path class="success-tick"
+                          d="M23 40 L35 52 L58 28"
+                          fill="none">
+
+                    </path>
+
+                </svg>
+
+            </div>
+
+
+            <!-- Confirmation Heading -->
+
+            <section class="confirmation-heading">
+
+                <p class="section-tag">
+                    YOUR ESCAPE AWAITS
+                </p>
+
+                <h1>Booking Confirmed!</h1>
+
+                <p class="confirmation-description">
+
+                    Your countryside escape has been
+                    successfully booked in this demonstration.
+                    We look forward to welcoming you.
+
+                </p>
+
+            </section>
+
+
+            <!-- =================================
+                 RESERVATION CARD
+            ================================== -->
+
+            <section class="confirmation-card"
+                     aria-labelledby="reservation-title">
+
+
+                <!-- Booking Reference -->
+
+                <div class="booking-reference">
+
+                    <p>BOOKING REFERENCE</p>
+
+                    <strong id="confirmation-reference">
+                        &mdash;
+                    </strong>
+
+                </div>
+
+
+                <hr>
+
+
+                <!-- Reservation Details -->
+
+                <div class="confirmation-details">
+
+                    <h2 id="reservation-title">
+                        Reservation Details
+                    </h2>
+
+                    <dl class="reservation-details-list">
+
+
+                        <!-- Cottage Name -->
+
+                        <div class="confirmation-row">
+
+                            <dt>Cottage</dt>
+
+                            <dd id="confirmation-property">
+                                &mdash;
+                            </dd>
+
+                        </div>
+
+
+                        <!-- Check-in Date -->
+
+                        <div class="confirmation-row">
+
+                            <dt>Check-in</dt>
+
+                            <dd id="confirmation-check-in">
+                                &mdash;
+                            </dd>
+
+                        </div>
+
+
+                        <!-- Check-out Date -->
+
+                        <div class="confirmation-row">
+
+                            <dt>Check-out</dt>
+
+                            <dd id="confirmation-check-out">
+                                &mdash;
+                            </dd>
+
+                        </div>
+
+
+                        <!-- Number of Nights -->
+
+                        <div class="confirmation-row">
+
+                            <dt>Number of nights</dt>
+
+                            <dd id="confirmation-nights">
+                                &mdash;
+                            </dd>
+
+                        </div>
+
+
+                        <!-- Number of Guests -->
+
+                        <div class="confirmation-row">
+
+                            <dt>Number of guests</dt>
+
+                            <dd id="confirmation-guests">
+                                &mdash;
+                            </dd>
+
+                        </div>
+
+                    </dl>
+
+                </div>
+
+
+                <hr>
+
+
+                <!-- =================================
+                     ADDITIONAL EXPERIENCES
+                ================================== -->
+
+                <section class="confirmation-experiences">
+
+                    <h3>Additional Experiences</h3>
+
+                    <dl class="reservation-details-list">
+
+
+                        <!-- Breakfast -->
+
+                        <div class="confirmation-row">
+
+                            <dt>Breakfast</dt>
+
+                            <dd id="confirmation-breakfast">
+                                &mdash;
+                            </dd>
+
+                        </div>
+
+
+                        <!-- Barbecue -->
+
+                        <div class="confirmation-row">
+
+                            <dt>Barbecue</dt>
+
+                            <dd id="confirmation-barbecue">
+                                &mdash;
+                            </dd>
+
+                        </div>
+
+
+                        <!-- Bonfire -->
+
+                        <div class="confirmation-row">
+
+                            <dt>Bonfire</dt>
+
+                            <dd id="confirmation-bonfire">
+                                &mdash;
+                            </dd>
+
+                        </div>
+
+                    </dl>
+
+                </section>
+
+
+                <hr>
+
+
+                <!-- =================================
+                     PAYMENT SUMMARY
+                ================================== -->
+
+                <section class="confirmation-summary">
+
+                    <h3>Booking Summary</h3>
+
+                    <dl class="reservation-details-list">
+
+
+                        <!-- Accommodation Cost -->
+
+                        <div class="confirmation-row">
+
+                            <dt>Accommodation</dt>
+
+                            <dd id="confirmation-accommodation">
+                                &mdash;
+                            </dd>
+
+                        </div>
+
+
+                        <!-- Additional Experiences Cost -->
+
+                        <div class="confirmation-row">
+
+                            <dt>Additional experiences</dt>
+
+                            <dd id="confirmation-additional">
+                                &mdash;
+                            </dd>
+
+                        </div>
+
+                    </dl>
+
+
+                    <hr>
+
+
+                    <!-- Total Booking Amount -->
+
+                    <div class="confirmation-total">
+
+                        <strong>Total Amount</strong>
+
+                        <strong id="confirmation-total-price">
+                            &mdash;
+                        </strong>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =================================
+                 RETURN TO HOME
+            ================================== -->
+
+            <div class="confirmation-actions">
+
+                <a href="allhouse.html"
+                   class="confirmation-home-btn">
+
+                    Return to Home
+
+                </a>
+
+                <p class="confirmation-thanks">
+
+                    Thank you for choosing The Green Escape.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             NO BOOKING FOUND
+        ====================================== -->
+
+        <section id="no-booking-content"
+                 class="no-booking-content"
+                 hidden>
+
+            <div class="no-booking-icon"
+                 aria-hidden="true">
+
+                !
+
+            </div>
+
+            <h1>No Booking Found</h1>
+
+            <p>
+
+                We couldn't find your reservation details.
+                Please select a cottage and complete
+                your booking.
+
+            </p>
+
+            <a href="allhouse.html"
+               class="confirmation-home-btn">
+
+                Explore Cottages
+
+            </a>
+
+        </section>
+
+
+        <!-- JavaScript Disabled Message -->
+
+        <noscript>
+
+            <section class="no-booking-content">
+
+                <h1>JavaScript Required</h1>
+
+                <p>
+
+                    Please enable JavaScript in your browser
+                    to view your booking confirmation.
+
+                </p>
+
+                <a href="allhouse.html"
+                   class="confirmation-home-btn">
+
+                    Return to Home
+
+                </a>
+
+            </section>
+
+        </noscript>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="farmhouse-footer">
+
+        <p>BREATHE. RELAX. RECONNECT.</p>
+
+        <small>
+
+            &copy; 2026 The Green Escape.
+            All rights reserved.
+
+        </small>
+
+    </footer>
+
+</body>
+
+</html>

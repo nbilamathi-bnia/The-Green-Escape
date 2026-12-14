@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>The Green Escape | Welcome</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body class="login-page">
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+
+            <!-- Brand Name -->
+
+            <div class="brand-badge">
+                The Green Escape
+            </div>
+
+            <!-- Login Section -->
+
+            <div id="login-section">
+
+                <h1>Welcome Back</h1>
+
+                <p class="auth-subtitle">
+                    Your perfect escape awaits.
+                </p>
+
+                <form action="allhouse.html" method="get">
+
+                    <div class="form-group">
+
+                        <label for="login-email">
+                            Your Email
+                        </label>
+
+                        <input type="email"
+                               id="login-email"
+                               placeholder="Enter your email address"
+                               autocomplete="email"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="login-password">
+                            Password
+                        </label>
+
+                        <div class="password-field">
+
+                            <input type="password"
+                                   id="login-password"
+                                   placeholder="Enter your password"
+                                   autocomplete="current-password"
+                                   required>
+
+                            <button type="button"
+                                    class="password-toggle"
+                                    data-target="login-password"
+                                    aria-label="Show password">
+
+                                <svg viewBox="0 0 24 24"
+                                     width="21" height="21"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.5">
+
+                                    <path d="M2 12s3.5-7 10-7
+                                             10 7 10 7-3.5 7-10 7
+                                             S2 12 2 12Z"/>
+
+                                    <circle cx="12" cy="12" r="3"/>
+
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Login
+                    </button>
+
+                </form>
+
+                <div class="auth-divider"></div>
+
+                <p class="auth-switch">
+
+                    Don't have an account?
+
+                    <button type="button"
+                            class="text-btn"
+                            id="show-signup">
+
+                        Register
+
+                    </button>
+
+                </p>
+
+            </div>
+
+
+            <!-- Registration Section -->
+
+            <div id="signup-section" hidden>
+
+                <h1>Create Account</h1>
+
+                <p class="auth-subtitle">
+                    Begin your journey with nature.
+                </p>
+
+                <form action="allhouse.html" method="get">
+
+                    <div class="form-group">
+
+                        <label for="signup-name">
+                            Full Name
+                        </label>
+
+                        <input type="text"
+                               id="signup-name"
+                               placeholder="Enter your full name"
+                               autocomplete="name"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="signup-email">
+                            Email Address
+                        </label>
+
+                        <input type="email"
+                               id="signup-email"
+                               placeholder="Enter your email address"
+                               autocomplete="email"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="signup-phone">
+                            Mobile Number
+                        </label>
+
+                        <input type="tel"
+                               id="signup-phone"
+                               placeholder="Enter your mobile number"
+                               pattern="[0-9]{10}"
+                               maxlength="10"
+                               autocomplete="tel"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="signup-password">
+                            Password
+                        </label>
+
+                        <div class="password-field">
+
+                            <input type="password"
+                                   id="signup-password"
+                                   placeholder="Minimum 8 characters"
+                                   minlength="8"
+                                   autocomplete="new-password"
+                                   required>
+
+                            <button type="button"
+                                    class="password-toggle"
+                                    data-target="signup-password"
+                                    aria-label="Show password">
+
+                                <svg viewBox="0 0 24 24"
+                                     width="21" height="21"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.5">
+
+                                    <path d="M2 12s3.5-7 10-7
+                                             10 7 10 7-3.5 7-10 7
+                                             S2 12 2 12Z"/>
+
+                                    <circle cx="12" cy="12" r="3"/>
+
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Create Account
+                    </button>
+
+                </form>
+
+                <div class="auth-divider"></div>
+
+                <p class="auth-switch">
+
+                    Already have an account?
+
+                    <button type="button"
+                            class="text-btn"
+                            id="show-login">
+
+                        Login
+
+                    </button>
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="auth-footer">
+        BREATHE. RELAX. RECONNECT.
+    </footer>
+
+</body>
+
+</html>
