@@ -3,14 +3,40 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
     <title>The Green Escape | Welcome</title>
 
     <link rel="stylesheet" href="../css/style.css">
-    <script src="../javascript/script.js" defer></script>
+
+    <!-- Supabase Library -->
+
+    <script defer
+        src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+    </script>
+
+    <!-- Supabase Configuration -->
+
+    <script defer
+        src="../javascript/supabase-client.js">
+    </script>
+
+    <!-- Existing Website Functionality -->
+
+    <script defer
+        src="../javascript/script.js">
+    </script>
+
+    <!-- Authentication Functionality -->
+
+    <script defer
+        src="../javascript/auth.js">
+    </script>
+
 </head>
 
 <body class="login-page">
@@ -25,7 +51,18 @@
                 The Green Escape
             </div>
 
-            <!-- Login Section -->
+            <!-- Authentication Messages -->
+
+            <p id="auth-message"
+               class="auth-message"
+               role="status"
+               aria-live="polite"
+               hidden>
+            </p>
+
+            <!-- ==============================
+                 LOGIN SECTION
+            =============================== -->
 
             <div id="login-section">
 
@@ -35,7 +72,9 @@
                     Your perfect escape awaits.
                 </p>
 
-                <form action="allhouse.html" method="get">
+                <form id="login-form" method="post">
+
+                    <!-- Email -->
 
                     <div class="form-group">
 
@@ -50,6 +89,8 @@
                                required>
 
                     </div>
+
+                    <!-- Password -->
 
                     <div class="form-group">
 
@@ -71,7 +112,8 @@
                                     aria-label="Show password">
 
                                 <svg viewBox="0 0 24 24"
-                                     width="21" height="21"
+                                     width="21"
+                                     height="21"
                                      fill="none"
                                      stroke="currentColor"
                                      stroke-width="1.5">
@@ -80,7 +122,9 @@
                                              10 7 10 7-3.5 7-10 7
                                              S2 12 2 12Z"/>
 
-                                    <circle cx="12" cy="12" r="3"/>
+                                    <circle cx="12"
+                                            cy="12"
+                                            r="3"/>
 
                                 </svg>
 
@@ -90,8 +134,13 @@
 
                     </div>
 
-                    <button type="submit" class="primary-btn">
+                    <!-- Login Submit Button -->
+
+                    <button type="submit"
+                            class="primary-btn">
+
                         Login
+
                     </button>
 
                 </form>
@@ -114,8 +163,9 @@
 
             </div>
 
-
-            <!-- Registration Section -->
+            <!-- ==============================
+                 REGISTRATION SECTION
+            =============================== -->
 
             <div id="signup-section" hidden>
 
@@ -125,7 +175,9 @@
                     Begin your journey with nature.
                 </p>
 
-                <form action="allhouse.html" method="get">
+                <form id="signup-form" method="post">
+
+                    <!-- Full Name -->
 
                     <div class="form-group">
 
@@ -141,6 +193,8 @@
 
                     </div>
 
+                    <!-- Email Address -->
+
                     <div class="form-group">
 
                         <label for="signup-email">
@@ -155,6 +209,8 @@
 
                     </div>
 
+                    <!-- Mobile Number -->
+
                     <div class="form-group">
 
                         <label for="signup-phone">
@@ -166,10 +222,13 @@
                                placeholder="Enter your mobile number"
                                pattern="[0-9]{10}"
                                maxlength="10"
+                               inputmode="numeric"
                                autocomplete="tel"
                                required>
 
                     </div>
+
+                    <!-- Password -->
 
                     <div class="form-group">
 
@@ -192,7 +251,8 @@
                                     aria-label="Show password">
 
                                 <svg viewBox="0 0 24 24"
-                                     width="21" height="21"
+                                     width="21"
+                                     height="21"
                                      fill="none"
                                      stroke="currentColor"
                                      stroke-width="1.5">
@@ -201,7 +261,9 @@
                                              10 7 10 7-3.5 7-10 7
                                              S2 12 2 12Z"/>
 
-                                    <circle cx="12" cy="12" r="3"/>
+                                    <circle cx="12"
+                                            cy="12"
+                                            r="3"/>
 
                                 </svg>
 
@@ -211,8 +273,13 @@
 
                     </div>
 
-                    <button type="submit" class="primary-btn">
+                    <!-- Registration Submit Button -->
+
+                    <button type="submit"
+                            class="primary-btn">
+
                         Create Account
+
                     </button>
 
                 </form>
@@ -240,7 +307,9 @@
     </main>
 
     <footer class="auth-footer">
+
         BREATHE. RELAX. RECONNECT.
+
     </footer>
 
 </body>

@@ -398,7 +398,7 @@ if (bookingForm) {
             validName &&
             terms.checked;
 
-        confirmButton.disabled = !isValid;
+        confirmButton.disabled = !isValid || bookingInProgress;
 
         return isValid;
 
@@ -426,115 +426,136 @@ if (bookingForm) {
     });
 
 
-    // =====================================
-    // GENERATE BOOKING REFERENCE
-    // =====================================
+    
+// =====================================
+// SUPABASE BOOKING SUBMISSION
+// =====================================
 
-    function generateBookingReference() {
+let bookingInProgress = false;
 
-        const randomId = crypto.randomUUID()
-            .replaceAll("-", "")
-            .slice(0, 12)
-            .toUpperCase();
+bookingForm.addEventListener("submit", async function (event) {
 
-        return `TGE-${randomId}`;
+    event.preventDefault();
 
+    if (bookingInProgress) return;
+
+    if (!validateBooking()) {
+
+        bookingError.textContent =
+            "Please complete all required booking details.";
+
+        bookingError.hidden = false;
+
+        bookingForm.reportValidity();
+
+        return;
     }
 
+    const client = window.supabaseClient;
 
-    // =====================================
-    // CONFIRM BOOKING
-    // =====================================
+    if (!client) {
 
-    bookingForm.addEventListener("submit", function (event) {
+        bookingError.textContent =
+            "Booking service is unavailable.";
 
-        event.preventDefault();
+        bookingError.hidden = false;
 
-        if (!validateBooking()) {
+        return;
+    }
 
-            bookingError.textContent =
-                "Please complete all required booking details.";
+    bookingInProgress = true;
 
-            bookingError.hidden = false;
+    confirmButton.disabled = true;
 
-            bookingForm.reportValidity();
+    confirmButton.textContent = "Confirming booking...";
+
+    bookingError.hidden = true;
+
+    try {
+
+        // Verify authenticated customer
+
+        const { data: authData, error: authError } =
+            await client.auth.getUser();
+
+        if (authError || !authData.user) {
+
+            window.location.replace("login.html");
 
             return;
-
         }
 
-        const booking = calculateBooking();
-
-        const propertyNames = {
-
-            standard: "Standard Cottage",
-            premium: "Premium Cottage",
-            luxury: "Luxury Cottage"
-
-        };
+        // Prepare reservation details
 
         const bookingDetails = {
 
-            reference: generateBookingReference(),
+            user_id: authData.user.id,
 
-            property: propertyNames[property],
+            cottage_id: property,
 
-            checkIn: checkIn.value,
+            guest_name: guestName.value.trim(),
 
-            checkOut: checkOut.value,
+            guest_email: guestEmail.value.trim(),
 
-            guests: booking.guestCount,
+            guest_phone: guestPhone.value.trim(),
 
-            nights: booking.nights,
+            check_in: checkIn.value,
 
-            pricePerNight: pricePerNight,
+            check_out: checkOut.value,
 
-            accommodationCost: booking.accommodationCost,
+            guests: Number(guests.value),
 
-            additionalCost: booking.additionalCost,
+            breakfast:
+                breakfastIncluded || Boolean(breakfast?.checked),
 
-            total: booking.total,
+            barbecue: Boolean(barbecue?.checked),
 
-            experiences: {
-
-                breakfast:
-                    breakfastIncluded || Boolean(breakfast?.checked),
-
-                barbecue: Boolean(barbecue?.checked),
-
-                bonfire: Boolean(bonfire?.checked)
-
-            }
-
+            bonfire: Boolean(bonfire?.checked)
         };
 
+        // Insert reservation into Supabase
 
-        // Store temporary booking information
+        const { data, error } = await client
+            .from("bookings")
+            .insert(bookingDetails)
+            .select()
+            .single();
 
-        try {
+        if (error) throw error;
 
-            sessionStorage.setItem(
-                "greenEscapeBooking",
-                JSON.stringify(bookingDetails)
-            );
+        // Navigate using the actual database booking ID
 
-        } catch (error) {
+        window.location.href =
+            "confirmation.html?booking=" +
+            encodeURIComponent(data.id);
+
+    } catch (error) {
+
+        console.error("Booking failed:", error);
+
+        if (error.code === "23P01") {
 
             bookingError.textContent =
-                "Unable to save your booking. Please check your browser settings.";
+                "This cottage is already booked for the selected dates. Please choose different dates.";
 
-            bookingError.hidden = false;
+        } else {
 
-            return;
-
+            bookingError.textContent =
+                error.message || "Unable to confirm booking.";
         }
 
+        bookingError.hidden = false;
 
-        // Redirect to confirmation page
+    } finally {
 
-        window.location.href = "confirmation.html";
+        bookingInProgress = false;
 
-    });
+        confirmButton.textContent = "Confirm Booking";
+
+        validateBooking();
+    }
+});
+
 
 
     // =====================================
@@ -545,8 +566,9 @@ if (bookingForm) {
 
 }
 
+
 /* =========================================
-   BOOKING CONFIRMATION PAGE
+   SUPABASE BOOKING CONFIRMATION PAGE
 ========================================= */
 
 const confirmationContent = document.getElementById(
@@ -557,97 +579,47 @@ const noBookingContent = document.getElementById(
     "no-booking-content"
 );
 
-
 if (confirmationContent && noBookingContent) {
 
-    /* =====================================
-       RETRIEVE BOOKING DATA
-    ===================================== */
-
-    let savedBooking = null;
-
-    try {
-
-        const storedBooking = sessionStorage.getItem(
-            "greenEscapeBooking"
-        );
-
-        if (storedBooking) {
-
-            savedBooking = JSON.parse(storedBooking);
-
-        }
-
-    } catch (error) {
-
-        console.error(
-            "Unable to retrieve booking details:",
-            error
-        );
-
-    }
-
-
-    /* =====================================
-       FORMAT CURRENCY
-    ===================================== */
+    // Currency formatting
 
     function formatConfirmationCurrency(amount) {
 
         return new Intl.NumberFormat("en-IN", {
 
             style: "currency",
-
             currency: "INR",
-
             maximumFractionDigits: 0
 
-        }).format(amount);
-
+        }).format(Number(amount));
     }
 
-
-    /* =====================================
-       FORMAT RESERVATION DATES
-    ===================================== */
+    // Date formatting
 
     function formatConfirmationDate(date) {
 
         return new Intl.DateTimeFormat("en-IN", {
 
             day: "numeric",
-
             month: "short",
-
             year: "numeric",
-
             timeZone: "UTC"
 
         }).format(new Date(date));
-
     }
 
-
-    /* =====================================
-       UPDATE CONFIRMATION TEXT
-    ===================================== */
+    // Update confirmation text
 
     function setConfirmationText(id, value) {
 
         const element = document.getElementById(id);
 
         if (element) {
-
             element.textContent = value;
-
         }
-
     }
 
-
-    /* =====================================
-       UPDATE EXPERIENCE STATUS
-    ===================================== */
+    // Update additional experiences
 
     function setExperienceStatus(
         id,
@@ -659,12 +631,10 @@ if (confirmationContent && noBookingContent) {
 
         if (!element) return;
 
-
         element.classList.remove(
             "experience-selected",
             "experience-unselected"
         );
-
 
         if (isComplimentary) {
 
@@ -689,272 +659,207 @@ if (confirmationContent && noBookingContent) {
             element.classList.add(
                 "experience-unselected"
             );
-
         }
-
     }
 
+    // Display missing reservation
 
-    /* =====================================
-       VALIDATE STORED BOOKING DATA
-    ===================================== */
-
-    function isValidConfirmation(booking) {
-
-        if (!booking || typeof booking !== "object") {
-
-            return false;
-
-        }
-
-
-        const validProperties = [
-
-            "Standard Cottage",
-
-            "Premium Cottage",
-
-            "Luxury Cottage"
-
-        ];
-
-
-        return (
-
-            typeof booking.reference === "string" &&
-
-            booking.reference.startsWith("TGE-") &&
-
-            validProperties.includes(booking.property) &&
-
-            typeof booking.checkIn === "string" &&
-
-            typeof booking.checkOut === "string" &&
-
-            Number.isFinite(Date.parse(booking.checkIn)) &&
-
-            Number.isFinite(Date.parse(booking.checkOut)) &&
-
-            Date.parse(booking.checkOut) >
-            Date.parse(booking.checkIn) &&
-
-            Number.isInteger(booking.nights) &&
-
-            booking.nights > 0 &&
-
-            Number.isInteger(booking.guests) &&
-
-            booking.guests > 0 &&
-
-            Number.isFinite(booking.accommodationCost) &&
-
-            booking.accommodationCost > 0 &&
-
-            Number.isFinite(booking.additionalCost) &&
-
-            booking.additionalCost >= 0 &&
-
-            Number.isFinite(booking.total) &&
-
-            booking.total ===
-            booking.accommodationCost +
-            booking.additionalCost &&
-
-            booking.experiences !== null &&
-
-            typeof booking.experiences === "object"
-
-        );
-
-    }
-
-
-    /* =====================================
-       DISPLAY BOOKING CONFIRMATION
-    ===================================== */
-
-    if (isValidConfirmation(savedBooking)) {
-
-
-        /* Booking Reference */
-
-        setConfirmationText(
-
-            "confirmation-reference",
-
-            savedBooking.reference
-
-        );
-
-
-        /* Cottage Name */
-
-        setConfirmationText(
-
-            "confirmation-property",
-
-            savedBooking.property
-
-        );
-
-
-        /* Check-in Date */
-
-        setConfirmationText(
-
-            "confirmation-check-in",
-
-            formatConfirmationDate(
-                savedBooking.checkIn
-            )
-
-        );
-
-
-        /* Check-out Date */
-
-        setConfirmationText(
-
-            "confirmation-check-out",
-
-            formatConfirmationDate(
-                savedBooking.checkOut
-            )
-
-        );
-
-
-        /* Number of Nights */
-
-        setConfirmationText(
-
-            "confirmation-nights",
-
-            `${savedBooking.nights} ${
-                savedBooking.nights === 1
-                    ? "Night"
-                    : "Nights"
-            }`
-
-        );
-
-
-        /* Number of Guests */
-
-        setConfirmationText(
-
-            "confirmation-guests",
-
-            `${savedBooking.guests} ${
-                savedBooking.guests === 1
-                    ? "Guest"
-                    : "Guests"
-            }`
-
-        );
-
-
-        /* =================================
-           ADDITIONAL EXPERIENCES
-        ================================= */
-
-        const isLuxuryCottage =
-
-            savedBooking.property === "Luxury Cottage";
-
-
-        /* Breakfast */
-
-        setExperienceStatus(
-
-            "confirmation-breakfast",
-
-            savedBooking.experiences.breakfast,
-
-            isLuxuryCottage
-
-        );
-
-
-        /* Barbecue */
-
-        setExperienceStatus(
-
-            "confirmation-barbecue",
-
-            savedBooking.experiences.barbecue
-
-        );
-
-
-        /* Bonfire */
-
-        setExperienceStatus(
-
-            "confirmation-bonfire",
-
-            savedBooking.experiences.bonfire
-
-        );
-
-
-        /* =================================
-           BOOKING PRICE SUMMARY
-        ================================= */
-
-        setConfirmationText(
-
-            "confirmation-accommodation",
-
-            formatConfirmationCurrency(
-                savedBooking.accommodationCost
-            )
-
-        );
-
-
-        setConfirmationText(
-
-            "confirmation-additional",
-
-            formatConfirmationCurrency(
-                savedBooking.additionalCost
-            )
-
-        );
-
-
-        setConfirmationText(
-
-            "confirmation-total-price",
-
-            formatConfirmationCurrency(
-                savedBooking.total
-            )
-
-        );
-
-
-        /* =================================
-           SHOW SUCCESSFUL CONFIRMATION
-        ================================= */
-
-        noBookingContent.hidden = true;
-
-        confirmationContent.hidden = false;
-
-
-    } else {
-
-
-        /* =================================
-           SHOW NO BOOKING FOUND
-        ================================= */
+    function showNoBooking() {
 
         confirmationContent.hidden = true;
 
         noBookingContent.hidden = false;
-
     }
 
+    // Retrieve actual reservation
+
+    async function loadBookingConfirmation() {
+
+        console.log("Confirmation function started");
+
+        confirmationContent.hidden = true;
+
+        noBookingContent.hidden = true;
+
+        const client = window.supabaseClient;
+
+        const params = new URLSearchParams(
+            window.location.search
+        );
+
+        const bookingId = params.get("booking");
+
+        if (!client || !bookingId) {
+
+            showNoBooking();
+
+            return;
+        }
+
+        try {
+
+            // Verify authenticated customer
+
+            const { data: authData, error: authError } =
+                await client.auth.getUser();
+
+            if (authError || !authData.user) {
+
+                window.location.replace("login.html");
+
+                return;
+            }
+
+            // Retrieve customer's booking
+
+            const { data: booking, error } = await client
+                .from("bookings")
+                .select("*")
+                .eq("id", bookingId)
+                .eq("user_id", authData.user.id)
+                .single();
+
+            if (error) throw error;
+
+            if (!booking || booking.status !== "confirmed") {
+
+                showNoBooking();
+
+                return;
+            }
+
+            // Cottage names
+
+            const propertyNames = {
+
+                standard: "Standard Cottage",
+
+                premium: "Premium Cottage",
+
+                luxury: "Luxury Cottage"
+            };
+
+            // Booking reference
+
+            setConfirmationText(
+                "confirmation-reference",
+                booking.booking_reference
+            );
+
+            // Cottage name
+
+            setConfirmationText(
+                "confirmation-property",
+                propertyNames[booking.cottage_id]
+            );
+
+            // Check-in date
+
+            setConfirmationText(
+                "confirmation-check-in",
+                formatConfirmationDate(booking.check_in)
+            );
+
+            // Check-out date
+
+            setConfirmationText(
+                "confirmation-check-out",
+                formatConfirmationDate(booking.check_out)
+            );
+
+            // Number of nights
+
+            setConfirmationText(
+                "confirmation-nights",
+                `${booking.nights} ${
+                    booking.nights === 1
+                        ? "Night"
+                        : "Nights"
+                }`
+            );
+
+            // Number of guests
+
+            setConfirmationText(
+                "confirmation-guests",
+                `${booking.guests} ${
+                    booking.guests === 1
+                        ? "Guest"
+                        : "Guests"
+                }`
+            );
+
+            // Breakfast
+
+            setExperienceStatus(
+                "confirmation-breakfast",
+                booking.breakfast,
+                booking.cottage_id === "luxury"
+            );
+
+            // Barbecue
+
+            setExperienceStatus(
+                "confirmation-barbecue",
+                booking.barbecue
+            );
+
+            // Bonfire
+
+            setExperienceStatus(
+                "confirmation-bonfire",
+                booking.bonfire
+            );
+
+            // Accommodation price
+
+            setConfirmationText(
+                "confirmation-accommodation",
+                formatConfirmationCurrency(
+                    booking.accommodation_price
+                )
+            );
+
+            // Additional experience price
+
+            setConfirmationText(
+                "confirmation-additional",
+                formatConfirmationCurrency(
+                    booking.additional_price
+                )
+            );
+
+            // Total booking price
+
+            setConfirmationText(
+                "confirmation-total-price",
+                formatConfirmationCurrency(
+                    booking.total_price
+                )
+            );
+
+            // Display confirmed reservation
+
+            noBookingContent.hidden = true;
+
+            confirmationContent.hidden = false;
+
+            console.log(
+                "Booking retrieved successfully from Supabase"
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Unable to retrieve booking:",
+                error
+            );
+
+            showNoBooking();
+        }
+    }
+
+    // Initialize confirmation page
+
+    loadBookingConfirmation();
 }

@@ -15,12 +15,9 @@
 
     <link rel="stylesheet" href="../css/booking.css">
 
-    <script src="../javascript/script.js" defer></script>
-
 </head>
 
 <body class="confirmation-page">
-
 
     <!-- =====================================
          NAVIGATION BAR
@@ -48,7 +45,6 @@
 
     <main class="confirmation-container">
 
-
         <!-- =====================================
              SUCCESSFUL BOOKING
         ====================================== -->
@@ -56,7 +52,6 @@
         <section id="confirmation-content"
                  class="confirmation-content"
                  hidden>
-
 
             <!-- Animated Success Icon -->
 
@@ -71,13 +66,11 @@
                             cy="40"
                             r="35"
                             fill="none">
-
                     </circle>
 
                     <path class="success-tick"
                           d="M23 40 L35 52 L58 28"
                           fill="none">
-
                     </path>
 
                 </svg>
@@ -113,7 +106,6 @@
             <section class="confirmation-card"
                      aria-labelledby="reservation-title">
 
-
                 <!-- Booking Reference -->
 
                 <div class="booking-reference">
@@ -125,7 +117,6 @@
                     </strong>
 
                 </div>
-
 
                 <hr>
 
@@ -139,7 +130,6 @@
                     </h2>
 
                     <dl class="reservation-details-list">
-
 
                         <!-- Cottage Name -->
 
@@ -209,7 +199,6 @@
 
                 </div>
 
-
                 <hr>
 
 
@@ -222,7 +211,6 @@
                     <h3>Additional Experiences</h3>
 
                     <dl class="reservation-details-list">
-
 
                         <!-- Breakfast -->
 
@@ -266,12 +254,11 @@
 
                 </section>
 
-
                 <hr>
 
 
                 <!-- =================================
-                     PAYMENT SUMMARY
+                     BOOKING SUMMARY
                 ================================== -->
 
                 <section class="confirmation-summary">
@@ -279,7 +266,6 @@
                     <h3>Booking Summary</h3>
 
                     <dl class="reservation-details-list">
-
 
                         <!-- Accommodation Cost -->
 
@@ -307,7 +293,6 @@
                         </div>
 
                     </dl>
-
 
                     <hr>
 
@@ -433,6 +418,30 @@
         </small>
 
     </footer>
+
+
+    <!-- =====================================
+         JAVASCRIPT — CORRECT EXECUTION ORDER
+    ====================================== -->
+
+    <!-- 1. Load Supabase Library -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- 2. Initialize Supabase Client -->
+
+    <script src="../javascript/supabase-client.js"></script>
+
+
+    <!-- 3. Verify Authentication Session -->
+
+    <script src="../javascript/session.js"></script>
+
+
+    <!-- 4. Execute Booking Confirmation Logic -->
+
+    <script src="../javascript/script.js"></script>
 
 </body>
 
