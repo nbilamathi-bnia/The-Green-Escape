@@ -424,9 +424,7 @@ if (bookingForm) {
         updateBookingSummary();
 
     });
-
-
-    
+ 
 // =====================================
 // SUPABASE BOOKING SUBMISSION
 // =====================================
