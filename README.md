@@ -1,50 +1,54 @@
+﻿# The Green Escape
 
-# The Green Escape
+A full-stack farmhouse and cottage booking application that provides
+a seamless accommodation discovery, authentication, reservation,
+and booking confirmation experience.
 
-A full-stack farmhouse and cottage booking website developed
-as part of a Web Development Internship.
+## Live Deployment
 
-The Green Escape provides a responsive booking platform where
-users can register, authenticate, explore cottages, select
-additional experiences, and confirm reservations.
+- Website: https://the-green-escape.vercel.app
+- GitHub: https://github.com/nbilamathi-bnia/The-Green-Escape
+- Frontend Hosting: Vercel
+- Backend Services: Supabase
 
 ## Project Status
 
-Core full-stack implementation completed.
-Functional integration and database access-control testing completed.
+Development, database integration, authentication, production build,
+deployment, and integration testing have been completed.
 
 ## Features
 
-### User Authentication
+### Authentication
 
 - User registration
 - Email verification
 - Secure login and logout
-- Password visibility toggle
 - Persistent authentication sessions
-- Protected booking and confirmation pages
+- Protected application pages
+- User profile management at the database level
 
-### Cottage Booking
+### Cottage Discovery
 
-- Standard, Premium and Luxury cottages
+- Standard Cottage
+- Premium Cottage
+- Luxury Cottage
+- Accommodation descriptions
+- Responsive cottage listings
+- Individual cottage booking pages
+
+### Booking System
+
 - Check-in and check-out date selection
 - Guest capacity validation
-- Additional experience selection
-- Dynamic booking price calculation
-- Booking availability validation
-- Double-booking prevention
-- Database-generated booking references
+- Dynamic accommodation pricing
+- Optional breakfast, barbecue, and bonfire experiences
+- Automatic booking price calculation
+- Database-level booking validation
+- Overlapping reservation prevention
+- Unique booking references
 - Persistent booking confirmation
 
-### Additional Experiences
-
-- Breakfast
-- Barbecue
-- Bonfire
-
-Luxury Cottage includes complimentary breakfast.
-
-## Cottage Details
+## Cottage Pricing
 
 | Cottage | Price per Night | Maximum Guests |
 |---------|-----------------|----------------|
@@ -52,291 +56,345 @@ Luxury Cottage includes complimentary breakfast.
 | Premium | INR 6,500 | 8 |
 | Luxury | INR 12,000 | 12 |
 
+Breakfast is complimentary for Luxury Cottage bookings.
+
 ## Technology Stack
 
-### Frontend
-
-- HTML5
-- CSS3
-- JavaScript
-- Responsive web design
-- CSS animations
-
-### Backend
-
-- Node.js
-- Express.js
-- Supabase JavaScript Client
-
-### Database and Authentication
-
-- Supabase
-- PostgreSQL
-- Supabase Authentication
-- Row Level Security (RLS)
-- Database triggers and constraints
-
-### Development Tools
-
-- Visual Studio Code
-- Git
-- GitHub
-- Chrome Developer Tools
-- npm
+| Layer | Technology |
+|-------|------------|
+| Frontend | HTML5, CSS3, JavaScript |
+| Local Server | Node.js, Express.js |
+| Authentication | Supabase Auth |
+| Database | PostgreSQL |
+| Database Security | Row Level Security |
+| Build System | Custom Node.js Build Script |
+| Hosting | Vercel |
+| Version Control | Git and GitHub |
 
 ## System Architecture
 
-    User Browser
-         |
-         v
-    HTML / CSS / JavaScript
-         |
-         +---- Node.js / Express
-         |     Frontend hosting and health API
-         |
-         +---- Supabase JavaScript Client
-                    |
-                    +---- Supabase Authentication
-                    |
-                    +---- PostgreSQL Database
-                               |
-                               +---- profiles
-                               +---- cottages
-                               +---- bookings
+```mermaid
+flowchart TD
+    A[GitHub Repository] --> B[Vercel Build Process]
+    C[Vercel Environment Variables] --> B
+    B --> D[Custom build.cjs Script]
+    D --> E[Generated dist Directory]
+    E --> F[Deployed Frontend]
+    F --> G[Supabase Authentication]
+    F --> H[Supabase PostgreSQL]
+    H --> I[Row Level Security]
+    H --> J[Booking Validation and Constraints]
+```
 
-Express serves the frontend and provides a health-check API.
-The frontend communicates directly with Supabase for
-authentication and database operations.
+The frontend communicates directly with Supabase for authentication
+and database operations.
+
+Express.js serves the generated frontend locally and provides
+a health-check API for local development.
+
+The Express server is not part of the current Vercel deployment.
 
 ## Project Structure
 
-    The-Green-Escape/
-    |
-    |-- frontend/
-    |   |-- html/
-    |   |   |-- login.html
-    |   |   |-- allhouse.html
-    |   |   |-- booking.html
-    |   |   |-- standard.html
-    |   |   |-- premium.html
-    |   |   |-- luxury.html
-    |   |   |-- confirmation.html
-    |   |
-    |   |-- css/
-    |   |   |-- style.css
-    |   |   |-- booking.css
-    |   |
-    |   |-- javascript/
-    |   |   |-- script.js
-    |   |   |-- auth.js
-    |   |   |-- session.js
-    |   |   |-- supabase-client.js
-    |   |
-    |   |-- images/
-    |
-    |-- backend/
-    |   |-- server.js
-    |   |-- package.json
-    |   |-- package-lock.json
-    |   |-- .env.example
-    |
-    |-- .gitignore
-    |-- README.md
+```text
+The-Green-Escape/
+|
+|-- backend/
+|   |-- .env.example
+|   |-- package.json
+|   |-- package-lock.json
+|   |-- server.js
+|
+|-- frontend/
+|   |-- css/
+|   |   |-- style.css
+|   |   |-- booking.css
+|   |
+|   |-- html/
+|   |   |-- login.html
+|   |   |-- allhouse.html
+|   |   |-- booking.html
+|   |   |-- standard.html
+|   |   |-- premium.html
+|   |   |-- luxury.html
+|   |   |-- confirmation.html
+|   |
+|   |-- images/
+|   |
+|   |-- javascript/
+|   |   |-- auth.js
+|   |   |-- session.js
+|   |   |-- script.js
+|   |   |-- supabase-client.js
+|   |
+|   |-- .env.example
+|   |-- build.cjs
+|   |-- vercel.json
+|   |-- dist/ (generated and ignored by Git)
+|
+|-- .gitignore
+|-- README.md
+```
 
 ## Database Structure
 
-### profiles
+### Profiles
 
-Stores registered customer profile information.
+Stores user profile information associated with authenticated users.
 
-- User ID
-- Full name
-- Phone number
-- Account creation timestamp
+### Cottages
 
-### cottages
+Stores cottage information, nightly pricing, maximum guest capacity,
+and complimentary breakfast availability.
 
-Stores cottage information and booking configurations.
+### Bookings
 
-- Cottage ID
-- Cottage name
-- Price per night
-- Maximum guest capacity
-- Complimentary breakfast availability
-
-### bookings
-
-Stores customer reservation information.
-
-- Booking ID
-- User ID
-- Cottage ID
-- Unique booking reference
-- Guest details
-- Check-in and check-out dates
-- Number of guests and nights
-- Additional experiences
-- Accommodation cost
-- Additional experience cost
-- Total booking amount
-- Booking status
-- Creation timestamp
+Stores reservation details, guest information, selected experiences,
+booking references, calculated prices, and booking status.
 
 ## Security Implementation
 
-- Supabase-managed authentication
+- Supabase email authentication
 - Email verification
 - Authenticated session validation
-- Row Level Security on all application tables
-- User-specific profile access
-- User-specific booking access
-- Public read access to cottage information
-- Database-side booking validation
-- Database-side price calculation
-- Overlapping reservation prevention
-- Environment files excluded from version control
-- No privileged Supabase keys required in frontend code
+- Row Level Security on application tables
+- User-specific profile and booking access
+- Restricted database permissions
+- Database-level booking price calculation
+- Guest capacity and date validation
+- Overlapping booking prevention
+- Environment-based frontend configuration
+- Git exclusion of local environment files
+- Git exclusion of generated production files
+- Restricted access to source configuration files in production
 
-Cross-account booking isolation was tested to verify that
-one authenticated customer cannot retrieve another
-customer's reservation.
+Supabase publishable keys are designed for browser applications.
+They are included in the generated frontend client and are not
+treated as secret credentials.
 
-## Installation and Setup
+Database access is controlled through authentication, database
+permissions, and Row Level Security policies.
+
+Privileged Supabase secret keys, service-role keys, and database
+passwords must never be included in frontend code.
+
+## Local Development Setup
 
 ### Prerequisites
 
-- Node.js
+- Node.js 24.x recommended
 - npm
 - Git
-- Internet connection
 - Configured Supabase project
 
 ### 1. Clone the Repository
 
-    git clone https://github.com/nbilamathi-bnia/The-Green-Escape.git
+```bash
+git clone https://github.com/nbilamathi-bnia/The-Green-Escape.git
+cd The-Green-Escape
+```
 
-### 2. Navigate to the Backend
+### 2. Configure Frontend Environment
 
-    cd The-Green-Escape
-    cd backend
+Using PowerShell:
 
-### 3. Install Dependencies
+```powershell
+Copy-Item frontend/.env.example frontend/.env
+```
 
-    npm install
+Update frontend/.env:
 
-### 4. Configure Environment Variables
+```dotenv
+SUPABASE_URL=https://your-project-id.supabase.co
+SUPABASE_PUBLISHABLE_KEY=your-publishable-key
+```
 
-Create a local .env file using .env.example as a template.
+Use the publishable key associated with your Supabase project.
 
-For Windows PowerShell:
+### 3. Configure Backend Environment
 
-    Copy-Item .env.example .env
+```powershell
+Copy-Item backend/.env.example backend/.env
+```
 
-Environment configuration:
+Expected backend configuration:
 
-    PORT=3000
-    HOST=127.0.0.1
-    NODE_ENV=development
+```dotenv
+PORT=3000
+HOST=127.0.0.1
+NODE_ENV=development
+```
 
-### 5. Configure Supabase
+### 4. Configure Supabase
 
-The Supabase frontend configuration is located in:
+An independent Supabase project requires the application's
+database tables, cottage records, authentication configuration,
+database functions, triggers, constraints, permissions, and
+Row Level Security policies.
 
-    frontend/javascript/supabase-client.js
+The complete database migration is not currently included
+in this repository.
 
-The application requires a Supabase project with the
-appropriate database tables, authentication settings,
-database triggers, constraints and RLS policies.
+### 5. Install Dependencies
 
-For an independent Supabase project, configure its project
-URL and publishable key in the client configuration file
-and recreate the required database schema and policies.
-
-Never expose privileged or secret keys in frontend code.
+```bash
+cd backend
+npm install
+```
 
 ### 6. Start the Application
 
-Development mode:
+```bash
+npm run dev
+```
 
-    npm run dev
+The predev lifecycle script automatically generates the frontend
+production build before starting the Express server.
 
-Standard start:
+Open:
 
-    npm start
+http://127.0.0.1:3000
 
-### 7. Open the Website
+To start without watch mode:
 
-    http://127.0.0.1:3000
+```bash
+npm start
+```
 
-## Backend Health Check
+The prestart lifecycle script also generates the frontend build.
 
-Endpoint:
+### Health Check API
 
-    GET /api/health
+```http
+GET http://127.0.0.1:3000/api/health
+```
 
-URL:
+## Production Build System
 
-    http://127.0.0.1:3000/api/health
+The custom frontend build script performs the following operations:
 
-Expected response:
+1. Loads environment variables.
+2. Validates Supabase configuration.
+3. Verifies required source directories.
+4. Removes the previous generated build.
+5. Creates a new dist directory.
+6. Copies HTML, CSS, JavaScript, and image assets.
+7. Generates the Supabase client using environment variables.
+8. Produces the deployable frontend application.
 
-    {
-        "success": true,
-        "message": "The Green Escape API is working"
-    }
+To manually generate the build from the repository root:
 
-## Application Workflow
+```bash
+node frontend/build.cjs
+```
 
-1. Register a customer account.
-2. Verify the registered email address.
-3. Log in to the application.
-4. Explore available cottages.
-5. Select a cottage.
-6. Enter reservation details.
-7. Select additional experiences.
-8. Review the booking amount.
-9. Confirm the reservation.
-10. Store the reservation in Supabase.
-11. Retrieve and display the booking confirmation.
-12. Return to the cottage listing or log out.
+Generated output:
 
-## Testing
+```text
+frontend/dist/
+```
 
-The following checks were completed during development:
+Source changes require rebuilding the frontend before they become
+visible in the generated application.
 
+The build process does not copy local environment files into dist.
+
+## Vercel Deployment Configuration
+
+| Setting | Value |
+|---------|-------|
+| Production Branch | main |
+| Root Directory | frontend |
+| Framework Preset | Other |
+| Build Command | node build.cjs |
+| Output Directory | dist |
+| Install Command | Empty |
+
+### Vercel Environment Variables
+
+```text
+SUPABASE_URL
+SUPABASE_PUBLISHABLE_KEY
+```
+
+Vercel supplies these variables during the production build.
+
+The root website URL redirects to:
+
+```text
+/html/login.html
+```
+
+### Supabase Authentication URLs
+
+Production Site URL:
+
+```text
+https://the-green-escape.vercel.app
+```
+
+Production Redirect URL:
+
+```text
+https://the-green-escape.vercel.app/html/login.html
+```
+
+Local Development Redirect URL:
+
+```text
+http://127.0.0.1:3000/html/login.html
+```
+
+## Testing and Verification
+
+The following production tests were completed during manual testing.
+
+| Testing Category | Tests Passed |
+|------------------|--------------|
+| Frontend and Deployment | 6/6 |
+| Authentication | 6/6 |
+| Booking and Database | 7/7 |
+| Security | 4/4 |
+| Total | 23/23 |
+
+### Additional Local Verification
+
+- Express server startup
+- HTTP and API response validation
 - Frontend resource loading
-- Backend health endpoint
 - Supabase database connectivity
-- User registration and email verification
-- Login and logout
-- Protected page access
-- Booking insertion and retrieval
-- Booking confirmation rendering
-- Booking persistence after page refresh
-- Overlapping booking rejection
-- Row Level Security policy verification
+- Automated build generation
+- Environment file exclusion
+- Git repository synchronization
 - Cross-account booking isolation
-- Git environment-file protection
+- Database-level reservation validation
 
 ## Current Limitations
 
-- The application is currently configured for local execution.
 - Online payment processing is not implemented.
-- Administrative dashboard is not implemented.
-- Each cottage category represents one bookable property.
-- Independent Supabase setup requires recreating the
-  database schema, triggers, constraints and policies.
+- An administrative dashboard is not implemented.
+- Customer booking history and cancellation interfaces are not implemented.
+- Each cottage category represents one bookable accommodation.
+- Local and production applications currently share a Supabase database.
+- A reproducible database migration is not yet included.
+- Production verification is based on manual integration testing.
+
+This application is an internship portfolio project and is not
+intended to process real commercial reservations or payments.
 
 ## Future Enhancements
 
-- Public website deployment
 - Online payment gateway integration
 - Administrative dashboard
 - Customer booking history
-- Booking cancellation and modification
+- Booking cancellation management
+- Real-time availability calendar
 - Automated booking confirmation emails
-- Multiple properties within each cottage category
-- Advanced availability calendar
+- Multiple accommodation inventory management
+- Separate development and production databases
+- Version-controlled database migrations
+- Automated integration and end-to-end testing
+- Continuous integration and deployment checks
 
 ## Developer
 
@@ -344,10 +402,12 @@ Ilamathi N.B.
 
 Computer Science and Engineering
 
-Web Development Internship Project
+Developed as part of a Web Development Internship.
 
----
+## Acknowledgements
 
-The Green Escape
-
-Breathe. Relax. Reconnect.
+- Supabase
+- Vercel
+- Node.js
+- Express.js
+- GitHub
