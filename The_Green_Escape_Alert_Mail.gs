@@ -9,6 +9,8 @@
  */
 
 const ADMIN_EMAIL = "your-admin-email@gmail.com"; // Owner/Admin email to receive alerts
+const SHEET_ID = ""; // Paste your Google Sheet ID here (or leave empty if script is created inside a Google Sheet via Extensions -> Apps Script)
+const SHEET_NAME = "Bookings";
 
 /**
  * 1. SEND ALERT MAILS (HTTP POST from frontend or Supabase webhook)
@@ -70,7 +72,21 @@ function doPost(e) {
         `Experiences: ${extras}\n`,
     });
 
-    return jsonResponse({ success: true, message: "Alert emails sent" });
+    // C) Save booking/contact data to Google Sheet
+    saveToSheet([
+      new Date(),
+      bookingId,
+      cottage,
+      guestName,
+      guestEmail || "",
+      guestPhone,
+      checkIn,
+      checkOut,
+      guests,
+      extras,
+    ]);
+
+    return jsonResponse({ success: true, message: "Alert emails sent and saved to sheet" });
   } catch (err) {
     return jsonResponse({ success: false, message: err.message });
   }
@@ -116,6 +132,36 @@ function checkIncomingAlertMails() {
       msg.markRead();
     });
   });
+}
+
+function saveToSheet(row) {
+  const ss = SHEET_ID
+    ? SpreadsheetApp.openById(SHEET_ID)
+    : SpreadsheetApp.getActiveSpreadsheet();
+
+  if (!ss) return;
+
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+  }
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([
+      "Timestamp",
+      "Booking ID",
+      "Cottage",
+      "Guest Name",
+      "Guest Email",
+      "Guest Phone",
+      "Check-in",
+      "Check-out",
+      "Guests",
+      "Experiences",
+    ]);
+  }
+
+  sheet.appendRow(row);
 }
 
 function jsonResponse(obj) {

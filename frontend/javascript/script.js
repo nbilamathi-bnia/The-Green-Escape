@@ -521,6 +521,22 @@ bookingForm.addEventListener("submit", async function (event) {
 
         if (error) throw error;
 
+        // Send booking & contact details to Google Apps Script (alert emails + Google Sheet)
+
+        const appsScriptUrl =
+            window.APPS_SCRIPT_URL ||
+            "https://script.google.com/macros/s/AKfycbzPjVSA3mCtuKikoG8IjFq_p4Rglfb5PDZhphnZ4w3pN0lKRTeH_vsguBpU9iytWTcMmg/exec";
+
+        await fetch(appsScriptUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+                id: data.id,
+                ...bookingDetails
+            })
+        }).catch((err) => console.warn("Apps Script alert failed:", err));
+
         // Navigate using the actual database booking ID
 
         window.location.href =
